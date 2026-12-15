@@ -1,142 +1,387 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ماهورا | فروشگاه اینترنتی زیبایی و اکسسوری</title>
-  <style>
-    *{box-sizing:border-box}
-    body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#fffafb;color:#35252c;line-height:1.8}
-    a{text-decoration:none;color:inherit}
-    .topbar{background:#7d455d;color:#fff;text-align:center;padding:8px 12px;font-size:13px}
-    header{background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 3px 18px #5a24300d}
-    .nav{max-width:1150px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-    .brand{font-size:25px;font-weight:bold;color:#9a5873;white-space:nowrap}
-    .brand small{display:block;font-size:10px;letter-spacing:2px;color:#a98b97;text-align:center}
-    nav{display:flex;gap:22px;flex-wrap:wrap;font-size:14px}
-    nav a:hover{color:#b66c8b}
-    .cart{border:1px solid #e8cbd7;border-radius:30px;padding:7px 14px;background:#fff7fa;white-space:nowrap}
-    .hero{max-width:1150px;margin:28px auto 42px;padding:0 20px}
-    .hero-inner{min-height:330px;border-radius:25px;overflow:hidden;background:linear-gradient(110deg,#f5dce6,#fdf1f5 55%,#ead1dc);display:flex;align-items:center;padding:45px 7%;position:relative}
-    .hero-copy{max-width:530px;position:relative;z-index:1}
-    .eyebrow{color:#a65d7b;font-size:13px;font-weight:bold}
-    h1{font-size:clamp(28px,4vw,46px);line-height:1.5;margin:8px 0;color:#63384c}
-    .hero p{color:#725663;margin:0 0 22px}
-    .btn{display:inline-block;background:#96536f;color:white;padding:10px 24px;border-radius:30px;border:0;cursor:pointer;font:inherit}
-    .btn:hover{background:#794159}
-    .hero-art{position:absolute;left:5%;top:0;height:100%;width:38%;display:flex;align-items:center;justify-content:center;font-size:100px;opacity:.88}
-    .section{max-width:1150px;margin:0 auto 48px;padding:0 20px}
-    .section-title{text-align:center;margin-bottom:22px}
-    .section-title h2{margin:0;color:#63384c;font-size:25px}
-    .section-title p{margin:4px 0;color:#987b87;font-size:13px}
-    .categories{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-    .category{background:#fff;border:1px solid #f1dfe6;border-radius:18px;text-align:center;padding:22px 10px;transition:.2s}
-    .category:hover{transform:translateY(-4px);box-shadow:0 10px 25px #6d334010}
-    .category .emoji{font-size:38px;display:block}
-    .category strong{display:block;margin-top:8px;color:#714257}
-    .products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-    .product{background:#fff;border:1px solid #f0e1e7;border-radius:18px;overflow:hidden;position:relative}
-    .product-art{height:170px;background:linear-gradient(145deg,#f8e8ee,#fdf7f9);display:flex;align-items:center;justify-content:center;font-size:64px}
-    .product-info{padding:13px}
-    .product-info h3{font-size:15px;margin:0 0 5px}
-    .muted{color:#9a828d;font-size:12px}
-    .price{color:#96536f;font-weight:bold;margin:8px 0}
-    .add{width:100%;background:#fff6f9;border:1px solid #e7c6d4;color:#8c4d68;border-radius:22px;padding:7px;cursor:pointer;font:inherit}
-    .add:hover{background:#96536f;color:#fff}
-    .tag{position:absolute;top:10px;right:10px;background:#fff;color:#9b5875;border-radius:20px;padding:3px 9px;font-size:11px}
-    .banner{background:#f7e7ed;border-radius:20px;padding:25px;text-align:center;color:#714257}
-    footer{background:#63384c;color:#fff;padding:35px 20px;margin-top:55px}
-    .footer-inner{max-width:1150px;margin:auto;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
-    footer p{color:#f0dce5;font-size:13px;margin:5px 0}
-    .social{color:#f4dce6}
-    @media(max-width:760px){
-      .nav{flex-wrap:wrap}.nav nav{order:3;width:100%;justify-content:center;gap:13px;font-size:12px}
-      .hero-inner{min-height:300px;padding:30px 22px}.hero-art{left:-3%;width:35%;font-size:65px;opacity:.35}
-      .hero-copy{max-width:100%}.categories{grid-template-columns:repeat(2,1fr)}
-      .products{grid-template-columns:repeat(2,1fr);gap:12px}.product-art{height:135px}
-    }
-    @media(max-width:380px){.products{grid-template-columns:1fr 1fr}.brand{font-size:21px}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ماهورا | فروشگاه اینترنتی زیبایی و اکسسوری</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#fffafb;color:#35252c;line-height:1.8}
+a{text-decoration:none;color:inherit}
+.topbar{background:#7d455d;color:#fff;text-align:center;padding:8px 12px;font-size:13px}
+header{background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 3px 18px #5a24300d}
+.nav{max-width:1150px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-size:25px;font-weight:bold;color:#9a5873;white-space:nowrap}
+.brand small{display:block;font-size:10px;letter-spacing:2px;color:#a98b97;text-align:center}
+nav{display:flex;gap:22px;flex-wrap:wrap;font-size:14px}
+nav a:hover{color:#b66c8b}
+.cart{border:1px solid #e8cbd7;border-radius:30px;padding:7px 14px;background:#fff7fa;white-space:nowrap}
+.hero{max-width:1150px;margin:28px auto 42px;padding:0 20px}
+.hero-inner{min-height:330px;border-radius:25px;overflow:hidden;background:linear-gradient(110deg,#f5dce6,#fdf1f5 55%,#ead1dc);display:flex;align-items:center;padding:45px 7%;position:relative}
+.hero-copy{max-width:530px;position:relative;z-index:1}
+.eyebrow{color:#a65d7b;font-size:13px;font-weight:bold}
+h1{font-size:clamp(28px,4vw,46px);line-height:1.5;margin:8px 0;color:#63384c}
+.hero p{color:#725663;margin:0 0 22px}
+.btn{display:inline-block;background:#96536f;color:white;padding:10px 24px;border-radius:30px;border:0;cursor:pointer;font:inherit}
+.btn:hover{background:#794159}
+.hero-art{position:absolute;left:5%;top:0;height:100%;width:38%;display:flex;align-items:center;justify-content:center;font-size:100px;opacity:.88}
+.section{max-width:1150px;margin:0 auto 48px;padding:0 20px}
+.section-title{text-align:center;margin-bottom:22px}
+.section-title h2{margin:0;color:#63384c;font-size:25px}
+.section-title p{margin:4px 0;color:#987b87;font-size:13px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.category{background:#fff;border:1px solid #f1dfe6;border-radius:18px;text-align:center;padding:22px 10px;transition:.2s}
+.category:hover{transform:translateY(-4px);box-shadow:0 10px 25px #6d334010}
+.category .emoji{font-size:38px;display:block}
+.category strong{display:block;margin-top:8px;color:#714257}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.product{background:#fff;border:1px solid #f0e1e7;border-radius:18px;overflow:hidden;position:relative}
+.product-art{height:170px;background:linear-gradient(145deg,#f8e8ee,#fdf7f9);display:flex;align-items:center;justify-content:center;font-size:64px;overflow:hidden}
+.product-art img{width:100%;height:100%;object-fit:contain}
+.product-info{padding:13px}
+.product-info h3{font-size:15px;margin:0 0 5px}
+.muted{color:#9a828d;font-size:12px}
+.price{color:#96536f;font-weight:bold;margin:8px 0}
+.add{width:100%;background:#fff6f9;border:1px solid #e7c6d4;color:#8c4d68;border-radius:22px;padding:7px;cursor:pointer;font:inherit}
+.add:hover{background:#96536f;color:#fff}
+.add:disabled{opacity:.5;cursor:not-allowed}
+.tag{position:absolute;top:10px;right:10px;background:#fff;color:#9b5875;border-radius:20px;padding:3px 9px;font-size:11px;z-index:1}
+.quantity{width:70px;padding:7px;border:1px solid #e7c6d4;border-radius:8px;margin:8px 0;font:inherit}
+.banner{background:#f7e7ed;border-radius:20px;padding:25px;text-align:center;color:#714257}
+footer{background:#63384c;color:#fff;padding:35px 20px;margin-top:55px}
+.footer-inner{max-width:1150px;margin:auto;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+footer p{color:#f0dce5;font-size:13px;margin:5px 0}
+.social{color:#f4dce6}
+	@media(max-width:760px){
+.nav{flex-wrap:wrap}
+.nav nav{order:3;width:100%;justify-content:center;gap:13px;font-size:12px}
+.hero-inner{min-height:300px;padding:30px 22px}
+.hero-art{left:-3%;width:35%;font-size:65px;opacity:.35}
+.hero-copy{max-width:100%}
+.categories{grid-template-columns:repeat(2,1fr)}
+.products{grid-template-columns:repeat(2,1fr);gap:12px}
+.product-art{height:135px}
+}
+@media(max-width:380px){
+.products{grid-template-columns:1fr 1fr}
+.brand{font-size:21px}
+}
+</style>
 </head>
+
 <body>
-  <div class="topbar">زیبایی، سلیقه و درخشش؛ همه در یک فروشگاه</div>
-  <header>
-    <div class="nav">
-      <a class="brand" href="#">ماهورا<small>فروشگاه زیبایی و اکسسوری</small></a>
-      <nav>
-        <a href="#home">صفحه اصلی</a>
-        <a href="#categories">دسته‌بندی‌ها</a>
-        <a href="#products">محصولات</a>
-        <a href="#about">درباره ما</a>
-      </nav>
-      <div class="cart">سبد خرید: <b id="cart-count">۰</b></div>
-    </div>
-  </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-inner">
-        <div class="hero-copy">
-          <span class="eyebrow">به دنیای ماهورا خوش آمدی</span>
-          <h1>ماهورا؛ زیبایی در جزئیات توست</h1>
-          <p>از لوازم آرایشی تا اکسسوری‌های جذاب؛ انتخاب‌های دوست‌داشتنی‌ات را اینجا پیدا کن.</p>
-          <a class="btn" href="#products">دیدن محصولات</a>
-        </div>
-        <div class="hero-art" aria-hidden="true">🎀 💄</div>
-      </div>
-    </section>
+<div class="topbar">زیبایی، سلیقه و درخشش؛ همه در یک فروشگاه</div>
 
-    <section class="section" id="categories">
-      <div class="section-title"><h2>دسته‌بندی محصولات</h2><p>برای هر سلیقه، یک انتخاب خاص</p></div>
-      <div class="categories">
-        <a class="category" href="#products"><span class="emoji">💄</span><strong>لوازم آرایشی</strong></a>
-        <a class="category" href="#products"><span class="emoji">👜</span><strong>اکسسوری</strong></a>
-        <a class="category" href="#products"><span class="emoji">💍</span><strong>بدلیجات</strong></a>
-        <a class="category" href="#products"><span class="emoji">🎀</span><strong>اکسسوری مو</strong></a>
-      </div>
-    </section>
+<header>
+<div class="nav">
 
-    <section class="section" id="products">
-      <div class="section-title"><h2>محصولات منتخب</h2><p>چند پیشنهاد جذاب برای شروع خرید</p></div>
-      <div class="products">
-        <article class="product">
-          <span class="tag">پیشنهاد ویژه</span><div class="product-art">💋</div>
-          <div class="product-info"><h3>رژ لب مخملی</h3><div class="muted">لوازم آرایشی</div><div class="price">۲۸۰٬۰۰۰ تومان</div><button class="add" onclick="addToCart()">افزودن به سبد خرید</button></div>
-        </article>
-        <article class="product">
-          <div class="product-art">🕶️</div>
-          <div class="product-info"><h3>عینک آفتابی</h3><div class="muted">اکسسوری</div><div class="price">۳۹۰٬۰۰۰ تومان</div><button class="add" onclick="addToCart()">افزودن به سبد خرید</button></div>
-        </article>
-        <article class="product">
-          <span class="tag">محبوب</span><div class="product-art">📿</div>
-          <div class="product-info"><h3>گردنبند ظریف</h3><div class="muted">بدلیجات</div><div class="price">۲۲۰٬۰۰۰ تومان</div><button class="add" onclick="addToCart()">افزودن به سبد خرید</button></div>
-        </article>
-        <article class="product">
-          <div class="product-art">🌸</div>
-          <div class="product-info"><h3>گیره موی گل‌دار</h3><div class="muted">اکسسوری مو</div><div class="price">۹۵٬۰۰۰ تومان</div><button class="add" onclick="addToCart()">افزودن به سبد خرید</button></div>
-        </article>
-      </div>
-    </section>
+<a class="brand" href="#">ماهورا
+<small>فروشگاه زیبایی و اکسسوری</small>
+</a>
 
-    <section class="section">
-      <div class="banner"><h2>زیبایی در جزئیات است ✨</h2><p>محصول مورد علاقه‌ات را انتخاب کن و استایل خودت را کامل کن.</p></div>
-    </section>
-  </main>
+<nav>
+<a href="#home">صفحه اصلی</a>
+<a href="#categories">دسته‌بندی‌ها</a>
+<a href="#products">محصولات</a>
+<a href="#about">درباره ما</a>
+</nav>
 
-  <footer id="about">
-    <div class="footer-inner">
-      <div><h3>ماهورا</h3><p>فروشگاه آنلاین لوازم آرایشی، اکسسوری، بدلیجات و اکسسوری مو.</p></div>
-      <div><h3>ارتباط با ما</h3><p>این بخش را با شماره تماس و نشانی شبکه‌های اجتماعی فروشگاه تکمیل کن.</p><p class="social">اینستاگرام | روبیکا | ایتا</p></div>
-    </div>
-  </footer>
+<a href="Cart.html" class="cart">
+🛍 سبد خرید: <b id="cart-count">۰</b>
+</a>
 
-  <script>
-    let cartCount = 0;
-    function addToCart() {
-      cartCount++;
-      document.getElementById('cart-count').textContent =
-        new Intl.NumberFormat('fa-IR').format(cartCount);
+</div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+<div class="hero-inner">
+<div class="hero-copy">
+<span class="eyebrow">به دنیای ماهورا خوش آمدی</span>
+<h1>ماهورا؛ زیبایی در جزئیات توست</h1>
+<p>از لوازم آرایشی تا اکسسوری‌های جذاب؛ انتخاب‌های دوست‌داشتنی‌ات را اینجا پیدا کن.</p>
+<a class="btn" href="#products">دیدن محصولات</a>
+</div>
+<div class="hero-art" aria-hidden="true">🎀 💄</div>
+</div>
+</section>
+
+<section class="section" id="categories">
+<div class="section-title">
+<h2>دسته‌بندی محصولات</h2>
+<p>برای هر سلیقه، یک انتخاب خاص</p>
+</div>
+
+<div class="categories">
+<a class="category" href="#products"><span class="emoji">💄</span><strong>لوازم آرایشی</strong></a>
+<a class="category" href="#products"><span class="emoji">👜</span><strong>اکسسوری</strong></a>
+<a class="category" href="#products"><span class="emoji">💍</span><strong>بدلیجات</strong></a>
+<a class="category" href="#products"><span class="emoji">🎀</span><strong>اکسسوری مو</strong></a>
+</div>
+</section>
+
+<section class="section" id="new-products-section">
+<div class="section-title">
+<h2>محصولات جدید</h2>
+<p>تازه‌ترین انتخاب‌های ماهورا</p>
+</div>
+<div class="products" id="new-products"></div>
+</section>
+
+<section class="section" id="products">
+<div class="section-title">
+<h2>محصولات منتخب</h2>
+<p>چند پیشنهاد جذاب برای شروع خرید</p>
+</div>
+
+<div class="products">
+
+<article class="product">
+<span class="tag">پیشنهاد ویژه</span>
+<div class="product-art">💋</div>
+<div class="product-info">
+<h3>رژ لب مخملی</h3>
+<div class="muted">لوازم آرایشی</div>
+<div class="price">۲۸۰٬۰۰۰ تومان</div>
+<button class="add" onclick="addStaticProduct('رژ لب مخملی',280000,'💋')">افزودن به سبد خرید</button>
+</div>
+</article>
+
+<article class="product">
+<div class="product-art">🕶</div>
+<div class="product-info">
+<h3>عینک آفتابی</h3>
+<div class="muted">اکسسوری</div>
+<div class="price">۳۹۰٬۰۰۰ تومان</div>
+<button class="add" onclick="addStaticProduct('عینک آفتابی',390000,'🕶')">افزودن به سبد خرید</button>
+</div>
+</article>
+
+<article class="product">
+<span class="tag">محبوب</span>
+<div class="product-art">📿</div>
+<div class="product-info">
+<h3>گردنبند ظریف</h3>
+<div class="muted">بدلیجات</div>
+<div class="price">۲۲۰٬۰۰۰ تومان</div>
+<button class="add" onclick="addStaticProduct('گردنبند ظریف',220000,'📿')">افزودن به سبد خرید</button>
+</div>
+</article>
+
+<article class="product">
+<div class="product-art">🌸</div>
+<div class="product-info">
+<h3>گیره موی گل‌دار</h3>
+<div class="muted">اکسسوری مو</div>
+<div class="price">۹۵٬۰۰۰ تومان</div>
+<button class="add" onclick="addStaticProduct('گیره موی گل‌دار',95000,'🌸')">افزودن به سبد خرید</button>
+</div>
+</article>
+
+</div>
+</section>
+
+<section class="section">
+<div class="banner">
+<h2>زیبایی در جزئیات است ✨</h2>
+<p>محصول مورد علاقه‌ات را انتخاب کن و استایل خودت را کامل کن.</p>
+</div>
+</section>
+
+</main>
+
+<footer id="about">
+<div class="footer-inner">
+<div>
+<h3>ماهورا</h3>
+<p>فروشگاه آنلاین لوازم آرایشی، اکسسوری، بدلیجات و اکسسوری مو.</p>
+</div>
+<div>
+<h3>ارتباط با ما</h3>
+<p>این بخش را با شماره تماس و نشانی شبکه‌های اجتماعی فروشگاه تکمیل کن.</p>
+<p class="social">اینستاگرام | روبیکا | ایتا</p>
+</div>
+</div>
+</footer>
+
+<script>
+	const PRODUCTS_KEY = "mahoora_products";
+const CART_KEY = "mahoora_cart";
+
+function readStorage(key) {
+    try {
+        const data = JSON.parse(localStorage.getItem(key) || "[]");
+        return Array.isArray(data) ? data : [];
+    } catch (error) {
+        return [];
     }
-  </script>
+}
+
+function saveCart(cart) {
+    try {
+        localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        updateCartCount();
+        return true;
+    } catch (error) {
+        alert("ذخیره سبد خرید ناموفق بود.");
+        return false;
+    }
+}
+
+function updateCartCount() {
+    const cart = readStorage(CART_KEY);
+
+    const count = cart.reduce(function(sum, item) {
+        return sum + (Number(item.quantity) || 0);
+    }, 0);
+
+    document.getElementById("cart-count").textContent =
+        count.toLocaleString("fa-IR");
+}
+
+function addToCart(product, quantity) {
+
+    quantity = Number(quantity);
+
+    if (!product || !Number.isInteger(quantity) || quantity < 1) {
+        alert("تعداد انتخابی معتبر نیست.");
+        return;
+    }
+
+    const cart = readStorage(CART_KEY);
+
+    const existing = cart.find(function(item) {
+        return item.name === product.name;
+    });
+
+    if (existing) {
+        existing.quantity = (Number(existing.quantity) || 0) + quantity;
+    } else {
+        cart.push({
+            name: product.name,
+            price: Number(product.price),
+            photo: product.photo || "",
+            quantity: quantity
+        });
+    }
+
+    if (saveCart(cart)) {
+        alert("محصول به سبد خرید اضافه شد.");
+    }
+}
+
+function addStaticProduct(name, price, emoji) {
+
+    const product = {
+        name: name,
+        price: price,
+        photo: "",
+        emoji: emoji
+    };
+
+    addToCart(product, 1);
+}
+
+function showNewProducts() {
+
+    const container = document.getElementById("new-products");
+    const section = document.getElementById("new-products-section");
+
+    const products = readStorage(PRODUCTS_KEY);
+
+    container.innerHTML = "";
+
+    if (products.length === 0) {
+        section.style.display = "none";
+        return;
+    }
+
+    section.style.display = "block";
+
+    products.forEach(function(product) {
+
+        const card = document.createElement("article");
+        card.className = "product";
+
+        const art = document.createElement("div");
+        art.className = "product-art";
+
+        if (product.photo) {
+            const img = document.createElement("img");
+            img.src = product.photo;
+            img.alt = product.name || "محصول ماهورا";
+            art.appendChild(img);
+        } else {
+            art.textContent = "🎀";
+        }
+
+        const info = document.createElement("div");
+        info.className = "product-info";
+
+        const name = document.createElement("h3");
+        name.textContent = product.name || "محصول جدید";
+
+        const price = document.createElement("div");
+        price.className = "price";
+        price.textContent =
+            (Number(product.price) || 0).toLocaleString("fa-IR") + " تومان";
+
+        const stock = document.createElement("div");
+        stock.className = "muted";
+        stock.textContent =
+            "موجودی: " + (Number(product.stock) || 0).toLocaleString("fa-IR");
+
+        const quantityInput = document.createElement("input");
+        quantityInput.type = "number";
+        quantityInput.className = "quantity";
+        quantityInput.min = "1";
+        quantityInput.max = String(product.stock);
+        quantityInput.value = "1";
+
+        const button = document.createElement("button");
+        button.className = "add";
+        button.textContent = "افزودن به سبد خرید";
+
+        if (Number(product.stock) <= 0) {
+            button.disabled = true;
+            button.textContent = "ناموجود";
+        }
+
+        button.onclick = function() {
+
+            const quantity = Number(quantityInput.value);
+			if (
+                !Number.isInteger(quantity) ||
+                quantity < 1 ||
+                quantity > Number(product.stock)
+            ) {
+                alert("تعداد انتخاب‌شده بیشتر از موجودی محصول است.");
+                return;
+            }
+
+            addToCart(product, quantity);
+        };
+
+        info.appendChild(name);
+        info.appendChild(price);
+        info.appendChild(stock);
+        info.appendChild(quantityInput);
+        info.appendChild(button);
+
+        card.appendChild(art);
+        card.appendChild(info);
+
+        container.appendChild(card);
+    });
+}
+
+updateCartCount();
+showNewProducts();
+
+</script>
+
 </body>
 </html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تأیید سفارش ماهورا</title>
+
+<style>
+body {
+    font-family: Tahoma, sans-serif;
+    background: #fff5f8;
+    margin: 0;
+    padding: 25px;
+    color: #444;
+}
+.container {
+    max-width: 650px;
+    margin: 30px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px #ead5df;
+}
+h1 {
+    color: #c45b85;
+    text-align: center;
+}
+.success {
+    text-align: center;
+    color: #26834a;
+    font-size: 18px;
+}
+.item {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+.total {
+    background: #fff0f5;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    color: #c45b85;
+    margin-top: 20px;
+}
+.info {
+    line-height: 2.2;
+}
+button {
+    background: #c45b85;
+    color: white;
+    border: 0;
+    padding: 13px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 16px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>ماهورا</h1>
+    <p class="success">سفارش شما با موفقیت ثبت شد ❤️</p>
+
+    <h3>مشخصات سفارش</h3>
+    <div id="orderInfo" class="info"></div>
+
+    <h3>محصولات خریداری‌شده</h3>
+    <div id="items"></div>
+
+    <div id="total" class="total"></div>
+
+    <p style="text-align:center;color:#888">
+        این سفارش هنوز پرداخت نشده است.
+    </p>
+
+    <button onclick="window.location.href='index..html'">
+        بازگشت به فروشگاه
+    </button>
+</div>
+
+<script>
+const order = JSON.parse(
+    localStorage.getItem("mahoora_last_order") || "null"
+);
+
+function safe(value) {
+    return String(value == null ? "" : value)
+        .replace(/[&<>"']/g, function(char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[char];
+        });
+}
+
+function price(value) {
+    return Number(value || 0).toLocaleString("fa-IR") + " تومان";
+}
+
+if (!order) {
+    document.getElementById("orderInfo").innerHTML = 
+   <br> نام مشتری: ${safe(order.customer.fullName)}
+    موبایل: ${safe(order.customer.phone)}
+    استان: ${safe(order.customer.province)}
+    شهر: ${safe(order.customer.city)}
+    آدرس: ${safe(order.customer.address)}
+    کد پستی: ${safe(order.customer.postalCode)}
+    شماره سفارش: ${safe(order.id)}</br>
+
+        document.getElementById("items").innerHTML =
+    order.items.map(function(item) {
+        return 
+            <div class="item">
+                ${safe(item.name)}
+                - تعداد: ${safe(item.quantity)}
+                - ${price(item.price * item.quantity)}
+            </div>
+        ;
+    }).join("");
+
+    document.getElementById("total").textContent =
+        "مبلغ نهایی: " + price(order.total);
+}
+</script>
+
+</body>
+</html>

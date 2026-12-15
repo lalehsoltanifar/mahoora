@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پنل مدیریت ماهورا</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    font-family: Tahoma, Arial, sans-serif;
+    background: #f8f4f0;
+    color: #44372f;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+    color: #795b4b;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px #00000010;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+}
+
+button {
+    border: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    background: #98745f;
+    color: white;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.delete {
+    background: #bd5555;
+}
+
+.edit {
+    background: #718b78;
+}
+
+.back {
+    display: inline-block;
+    margin-bottom: 15px;
+    color: #795b4b;
+    text-decoration: none;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    padding: 12px 8px;
+    border-bottom: 1px solid #eee;
+    text-align: center;
+}
+
+th {
+    background: #eee4dc;
+}
+
+.product-photo {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.stat {
+    flex: 1;
+    min-width: 140px;
+    background: #eee4dc;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+#preview {
+    display: none;
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 5px 0 15px;
+}
+
+@media(max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .panel {
+        padding: 12px;
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 600px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<a class="back" href="index..html">← بازگشت به فروشگاه</a>
+
+<h1>پنل مدیریت ماهورا</h1>
+
+<div class="panel">
+
+<h2>افزودن محصول جدید</h2>
+
+<label for="name">نام محصول</label>
+<input type="text" id="name" placeholder="نام محصول را وارد کن">
+
+<label for="price">قیمت محصول (تومان)</label>
+<input type="number" id="price" min="1" placeholder="مثلاً 250000">
+
+<label for="stock">تعداد موجودی</label>
+<input type="number" id="stock" min="0" step="1" placeholder="مثلاً 5">
+
+<label for="photo">عکس محصول</label>
+<input type="file" id="photo" accept="image/*">
+
+<img id="preview" alt="پیش‌نمایش عکس">
+
+<button type="button" onclick="addProduct()">ثبت محصول</button>
+
+</div>
+
+<div class="panel">
+
+<h2>آمار فروشگاه</h2>
+
+<div class="stats">
+    <div class="stat">
+        تعداد محصولات
+        <h3 id="count">۰</h3>
+    </div>
+
+    <div class="stat">
+        مجموع موجودی
+        <h3 id="stockCount">۰</h3>
+    </div>
+
+    <div class="stat">
+        ارزش موجودی
+        <h3 id="total">۰ تومان</h3>
+    </div>
+</div>
+
+</div>
+
+<div class="panel">
+
+<h2>لیست محصولات</h2>
+
+<table>
+<thead>
+<tr>
+    <th>عکس</th>
+    <th>نام محصول</th>
+    <th>قیمت</th>
+    <th>موجودی</th>
+    <th>عملیات</th>
+</tr>
+</thead>
+
+<tbody id="products"></tbody>
+</table>
+
+<p id="emptyMessage">هنوز محصولی ثبت نشده است.</p>
+
+</div>
+
+</div>
+
+<script>
+
+const STORAGE_KEY = "mahoora_products";
+
+let items = [];
+
+function loadProducts() {
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        const data = saved ? JSON.parse(saved) : [];
+
+        items = Array.isArray(data) ? data : [];
+
+    } catch (error) {
+        items = [];
+        alert("خواندن محصولات ذخیره‌شده با مشکل روبه‌رو شد.");
+    }
+}
+
+function save() {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        render();
+        return true;
+
+    } catch (error) {
+        alert("ذخیره محصول ناموفق بود. ممکن است فضای ذخیره‌سازی کافی نباشد.");
+        return false;
+    }
+}
+
+function addProduct() {
+	
+	const name = document.getElementById("name").value.trim();
+    const priceText = document.getElementById("price").value;
+    const stockText = document.getElementById("stock").value;
+
+    const price = Number(priceText);
+    const stock = Number(stockText);
+
+    const photoInput = document.getElementById("photo");
+    const file = photoInput.files[0];
+
+    if (
+        !name ||
+        priceText === "" ||
+        !Number.isFinite(price) ||
+        price <= 0 ||
+        stockText === "" ||
+        !Number.isInteger(stock) ||
+        stock < 0
+    ) {
+        alert("نام، قیمت و موجودی را درست وارد کن.");
+        return;
+    }
+
+    function finish(photo) {
+
+        const newProduct = {
+            id: Date.now().toString() + Math.random().toString(16).slice(2),
+            name: name,
+            price: price,
+            stock: stock,
+            photo: photo
+        };
+
+        items.push(newProduct);
+
+        if (save()) {
+            document.getElementById("name").value = "";
+            document.getElementById("price").value = "";
+            document.getElementById("stock").value = "";
+            photoInput.value = "";
+            document.getElementById("preview").style.display = "none";
+
+            alert("محصول با موفقیت ثبت شد!");
+        } else {
+            items.pop();
+        }
+    }
+
+    if (file) {
+
+        if (!file.type.startsWith("image/")) {
+            alert("فایل انتخاب‌شده باید عکس باشد.");
+            return;
+        }
+
+        if (file.size > 2 * 1024 * 1024) {
+            alert("حجم عکس باید کمتر از ۲ مگابایت باشد.");
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function() {
+            finish(reader.result);
+        };
+
+        reader.onerror = function() {
+            alert("خواندن عکس ناموفق بود.");
+        };
+
+        reader.readAsDataURL(file);
+
+    } else {
+        finish("");
+    }
+}
+
+function deleteProduct(index) {
+
+    if (!confirm("آیا از حذف این محصول مطمئنی؟")) {
+        return;
+    }
+
+    const removed = items.splice(index, 1)[0];
+
+    if (!save()) {
+        items.splice(index, 0, removed);
+        render();
+    }
+}
+
+function editProduct(index) {
+
+    const item = items[index];
+
+    const name = prompt("نام محصول:", item.name);
+    if (name === null) return;
+
+    const priceText = prompt("قیمت محصول:", item.price);
+    if (priceText === null) return;
+
+    const stockText = prompt("موجودی محصول:", item.stock);
+    if (stockText === null) return;
+
+    const price = Number(priceText);
+    const stock = Number(stockText);
+
+    if (
+        !name.trim() ||
+        priceText.trim() === "" ||
+        !Number.isFinite(price) ||
+        price <= 0 ||
+        stockText.trim() === "" ||
+        !Number.isInteger(stock) ||
+        stock < 0
+    ) {
+        alert("اطلاعات واردشده معتبر نیست.");
+        return;
+    }
+
+    const oldItem = {...item};
+
+    items[index].name = name.trim();
+    items[index].price = price;
+    items[index].stock = stock;
+
+    if (!save()) {
+        items[index] = oldItem;
+        render();
+    }
+}
+
+function render() {
+
+    const table = document.getElementById("products");
+    table.innerHTML = "";
+
+    let totalStock = 0;
+    let totalValue = 0;
+
+    items.forEach(function(item, index) {
+
+        totalStock += Number(item.stock) || 0;
+        totalValue += (Number(item.price) || 0) * (Number(item.stock)||  0);
+
+        const row = document.createElement("tr");
+
+        const photoCell = document.createElement("td");
+
+        if (item.photo) {
+            const img = document.createElement("img");
+            img.className = "product-photo";
+            img.src = item.photo;
+            img.alt = "محصول";
+            photoCell.appendChild(img);
+        } else {
+            photoCell.textContent = "بدون عکس";
+        }
+
+        const nameCell = document.createElement("td");
+        nameCell.textContent = item.name;
+
+        const priceCell = document.createElement("td");
+        priceCell.textContent =
+            Number(item.price).toLocaleString("fa-IR") + " تومان";
+		const stockCell = document.createElement("td");
+        stockCell.textContent =
+            Number(item.stock).toLocaleString("fa-IR");
+
+        const actionCell = document.createElement("td");
+
+        const editButton = document.createElement("button");
+        editButton.className = "edit";
+        editButton.textContent = "ویرایش";
+        editButton.onclick = function() {
+            editProduct(index);
+        };
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "delete";
+        deleteButton.textContent = "حذف";
+        deleteButton.style.marginRight = "5px";
+        deleteButton.onclick = function() {
+            deleteProduct(index);
+        };
+
+        actionCell.appendChild(editButton);
+        actionCell.appendChild(deleteButton);
+
+        row.appendChild(photoCell);
+        row.appendChild(nameCell);
+        row.appendChild(priceCell);
+        row.appendChild(stockCell);
+        row.appendChild(actionCell);
+
+        table.appendChild(row);
+    });
+
+    document.getElementById("count").textContent =
+        items.length.toLocaleString("fa-IR");
+
+    document.getElementById("stockCount").textContent =
+        totalStock.toLocaleString("fa-IR");
+
+    document.getElementById("total").textContent =
+        totalValue.toLocaleString("fa-IR") + " تومان";
+
+    document.getElementById("emptyMessage").style.display =
+        items.length === 0 ? "block" : "none";
+}
+
+document.getElementById("photo").addEventListener("change", function() {
+
+    const file = this.files[0];
+    const preview = document.getElementById("preview");
+
+    if (!file) {
+        preview.style.display = "none";
+        return;
+    }
+
+    if (!file.type.startsWith("image/")) {
+        alert("لطفاً یک عکس انتخاب کن.");
+        this.value = "";
+        preview.style.display = "none";
+        return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+        alert("حجم عکس باید کمتر از ۲ مگابایت باشد.");
+        this.value = "";
+        preview.style.display = "none";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function() {
+        preview.src = reader.result;
+        preview.style.display = "block";
+    };
+
+    reader.readAsDataURL(file);
+});
+
+loadProducts();
+render();
+
+</script>
+
+</body>
+</html>

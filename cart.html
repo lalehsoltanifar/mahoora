@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سبد خرید ماهورا</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Tahoma, sans-serif;
+    background: #fff5f8;
+    color: #513743;
+}
+
+header {
+    background: #e9a8bd;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 { margin: 0; }
+
+.container {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.section {
+    background: white;
+    padding: 22px;
+    border-radius: 16px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 15px #e8cbd5;
+}
+
+h2 {
+    color: #bd6688;
+    margin-top: 0;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid #f2dce4;
+    padding: 15px 0;
+    flex-wrap: wrap;
+}
+
+.cart-item img {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.item-info {
+    flex: 1;
+    min-width: 130px;
+}
+
+.quantity {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.quantity button,
+.remove-btn {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.quantity button {
+    background: #f6d5e1;
+    color: #713c53;
+}
+
+.remove-btn {
+    background: #ffe4e4;
+    color: #b33b3b;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0 16px;
+    border: 1px solid #e8c5d2;
+    border-radius: 9px;
+    font-family: Tahoma, sans-serif;
+    font-size: 14px;
+    background: #fffafd;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.total {
+    font-size: 19px;
+    font-weight: bold;
+    color: #bd6688;
+    margin-top: 20px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    background: #d982a3;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    font-family: Tahoma, sans-serif;
+}
+
+.submit-btn:hover { background: #c96d91; }
+
+.back-link {
+    display: block;
+    text-align: center;
+    color: #bd6688;
+    margin: 20px;
+    text-decoration: none;
+}
+
+.empty {
+    text-align: center;
+    padding: 30px;
+    color: #98717f;
+}
+
+@media(max-width: 600px) {
+    .container { padding: 12px; }
+    .section { padding: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>سبد خرید ماهورا 🎀</h1>
+    <p>خریدی شیرین و دوست‌داشتنی</p>
+</header>
+
+<div class="container">
+
+    <section class="section">
+        <h2>محصولات انتخاب‌شده</h2>
+        <div id="cartItems"></div>
+        <div class="total" id="totalPrice">جمع کل: ۰ تومان</div>
+    </section>
+
+    <section class="section">
+        <h2>اطلاعات گیرنده سفارش</h2>
+
+        <form id="orderForm">
+
+            <label for="fullName">نام و نام خانوادگی</label>
+            <input id="fullName" type="text" required
+                   placeholder="نام و نام خانوادگی">
+
+            <label for="phone">شماره موبایل</label>
+            <input id="phone" type="tel" inputmode="numeric"
+                   maxlength="11" required
+                   pattern="09[0-9]{9}"
+                   placeholder="09123456789">
+
+            <label for="province">استان</label>
+            <select id="province" required>
+                <option value="">استان را انتخاب کنید</option>
+                <option>آذربایجان شرقی</option>
+                <option>آذربایجان غربی</option>
+                <option>اردبیل</option>
+                <option>اصفهان</option>
+                <option>البرز</option>
+                <option>ایلام</option>
+                <option>بوشهر</option>
+                <option>تهران</option>
+                <option>چهارمحال و بختیاری</option>
+                <option>خراسان جنوبی</option>
+                <option>خراسان رضوی</option>
+                <option>خراسان شمالی</option>
+                <option>خوزستان</option>
+                <option>زنجان</option>
+                <option>سمنان</option>
+                <option>سیستان و بلوچستان</option>
+                <option>فارس</option>
+                <option>قزوین</option>
+                <option>قم</option>
+                <option>کردستان</option>
+                <option>کرمان</option>
+                <option>کرمانشاه</option>
+                <option>کهگیلویه و بویراحمد</option>
+                <option>گلستان</option>
+                <option>گیلان</option>
+                <option>لرستان</option>
+                <option>مازندران</option>
+                <option>مرکزی</option>
+                <option>هرمزگان</option>
+                <option>همدان</option>
+                <option>یزد</option>
+            </select>
+
+            <label for="city">شهر</label>
+           <select id="city" required>
+    <option value="">ابتدا استان را انتخاب کنید</option>
+</select>
+
+            <label for="address">آدرس دقیق پستی</label>
+            <textarea id="address" required
+                      placeholder="خیابان، کوچه، پلاک و واحد"></textarea>
+
+            <label for="postalCode">کد پستی ۱۰ رقمی</label>
+            <input id="postalCode" type="text"
+                   inputmode="numeric" maxlength="10"
+                   pattern="[0-9]{10}" required
+                   placeholder="مثلاً 1234567890">
+
+            <button class="submit-btn" type="submit">
+                ثبت سفارش
+            </button>
+
+        </form>
+    </section>
+
+    <a class="back-link" href="index..html">
+        ← بازگشت به فروشگاه
+    </a>
+
+</div>
+
+<script>
+const CART_KEY = "mahoora_cart";
+const ORDERS_KEY = "mahoora_orders";
+
+let cart = [];
+
+function loadCart() {
+    try {
+        const saved = localStorage.getItem(CART_KEY);
+        cart = saved ? JSON.parse(saved) : [];
+        if (!Array.isArray(cart)) cart = [];
+    } catch (error) {
+        cart = [];
+    }
+}
+
+function saveCart() {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+}
+
+function formatPrice(price) {
+    return Number(price || 0).toLocaleString("fa-IR") + " تومان";
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[char];
+    });
+}
+
+function renderCart() {
+    const container = document.getElementById("cartItems");
+    const totalElement = document.getElementById("totalPrice");
+
+    container.innerHTML = "";
+
+    if (cart.length === 0) {
+        container.innerHTML =
+            '<div class="empty">سبد خرید شما خالی است 🎀</div>';
+
+        totalElement.textContent = "جمع کل: ۰ تومان";
+        return;
+    }
+
+    let total = 0;
+
+    cart.forEach(function(item, index) {
+        const name = item.name || "محصول ماهورا";
+        const price = Number(item.price) || 0;
+        const quantity = Math.max(1, Number(item.quantity) || 1);
+
+        total += price * quantity;
+
+        const image = item.photo
+            ? '<img src="' + escapeHTML(item.photo) + '" alt="محصول">'
+            : '<div style="font-size:40px">🎀</div>';
+
+        const div = document.createElement("div");
+        div.className = "cart-item";
+
+        div.innerHTML = `
+            ${image}
+            <div class="item-info">
+                <strong>${escapeHTML(name)}</strong>
+                <p>${formatPrice(price)}</p>
+            </div>
+
+            <div class="quantity">
+                <button type="button" data-action="increase"
+                        data-index="${index}">+</button>
+                <span>${quantity.toLocaleString("fa-IR")}</span>
+                <button type="button" data-action="decrease"
+                        data-index="${index}">-</button>
+            </div>
+
+            <button type="button" class="remove-btn"
+                    data-action="remove" data-index="${index}">
+               حذف
+        </button>
+        `;
+        container.appendChild(div);
+    });
+
+    totalElement.textContent = "جمع کل: " + formatPrice(total);
+}
+
+document.getElementById("cartItems").addEventListener("click", function(event) {
+    const button = event.target.closest("button[data-action]");
+    if (!button) return;
+
+    const index = Number(button.dataset.index);
+    const action = button.dataset.action;
+
+    if (!cart[index]) return;
+
+    if (action === "increase") {
+        cart[index].quantity = (Number(cart[index].quantity) || 1) + 1;
+    }
+
+    if (action === "decrease") {
+        cart[index].quantity = (Number(cart[index].quantity) || 1) - 1;
+
+        if (cart[index].quantity < 1) {
+            cart.splice(index, 1);
+        }
+    }
+
+    if (action === "remove") {
+        cart.splice(index, 1);
+    }
+
+    saveCart();
+    renderCart();
+});
+
+document.getElementById("orderForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (cart.length === 0) {
+        alert("سبد خرید شما خالی است.");
+        return;
+    }
+
+    const fullName = document.getElementById("fullName").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const province = document.getElementById("province").value;
+   const city = document.getElementById("city").value;
+    const address = document.getElementById("address").value.trim();
+    const postalCode = document.getElementById("postalCode").value.trim();
+
+    if (!fullName || !phone || !province || !city 
+       || !address || !postalCode) {
+        alert("لطفاً تمام اطلاعات را وارد کنید.");
+        return;
+    }
+
+    if (!/^09[0-9]{9}$/.test(phone)) {
+        alert("شماره موبایل باید ۱۱ رقم و با ۰۹ شروع شود.");
+        return;
+    }
+
+    if (!/^[0-9]{10}$/.test(postalCode)) {
+        alert("کد پستی باید دقیقاً ۱۰ رقم باشد.");
+        return;
+    }
+
+    const total = cart.reduce(function(sum, item) {
+        return sum +
+            (Number(item.price) || 0) *
+            (Number(item.quantity) || 1);
+    }, 0);
+
+  const order = {
+    id: Date.now(),
+    customer: {
+        fullName: fullName,
+        phone: phone,
+        province: province,
+        city: city,
+        address: address,
+        postalCode: postalCode
+    },
+    items: cart,
+    total: total,
+    date: new Date().toLocaleString("fa-IR")
+};
+
+    try {
+        let orders = JSON.parse(
+            localStorage.getItem(ORDERS_KEY) || "[]"
+        );
+
+        if (!Array.isArray(orders)) orders = [];
+
+        orders.push(order);
+
+        localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+
+localStorage.setItem("mahoora_last_order", JSON.stringify(order));
+
+localStorage.removeItem(CART_KEY);
+
+window.location.href = "payment.html";
+
+    } catch (error) {
+        alert("ذخیره سفارش انجام نشد. فضای ذخیره‌سازی را بررسی کنید.");
+    }
+});
+
+const provinceIds = {
+    "مرکزی": 100,
+    "گیلان": 101,
+    "مازندران": 102,
+    "آذربایجان شرقی": 103,
+    "آذربایجان غربی": 104,
+    "کرمانشاه": 105,
+    "خوزستان": 106,
+    "فارس": 107,
+    "کرمان": 108,
+    "خراسان رضوی": 109,
+    "اصفهان": 110,
+    "سیستان و بلوچستان": 111,
+    "کردستان": 112,
+    "همدان": 113,
+    "چهارمحال و بختیاری": 114,
+    "لرستان": 115,
+    "ایلام": 116,
+    "کهگیلویه و بویراحمد": 117,
+    "بوشهر": 118,
+    "زنجان": 119,
+    "سمنان": 120,
+    "یزد": 121,
+    "هرمزگان": 122,
+    "تهران": 123,
+    "اردبیل": 124,
+    "قم": 125,
+    "قزوین": 126,
+    "گلستان": 127,
+    "خراسان شمالی": 128,
+    "خراسان جنوبی": 129,
+    "البرز": 130
+};
+
+const provinceSelect = document.getElementById("province");
+const citySelect = document.getElementById("city");
+
+let allCities = [];
+
+fetch("https://raw.githubusercontent.com/sajaddp/list-of-cities-in-Iran/main/dist/json/cities-filtered.json")
+    .then(function(response) {
+        if (!response.ok) {
+            throw new Error("دریافت شهرها ناموفق بود");
+        }
+        return response.json();
+    })
+    .then(function(data) {
+        allCities = data;
+    })
+    .catch(function(error) {
+        citySelect.innerHTML =
+            '<option value="">دریافت فهرست شهرها ناموفق بود</option>';
+    });
+
+provinceSelect.addEventListener("change", function() {
+    const provinceId = provinceIds[this.value];
+
+    citySelect.innerHTML =
+        '<option value="">شهر را انتخاب کنید</option>';
+
+    const cities = allCities.filter(function(city) {
+        return city.province_id === provinceId;
+    });
+
+    cities.forEach(function(city) {
+        const option = document.createElement("option");
+        option.value = city.name;
+        option.textContent = city.name;
+        citySelect.appendChild(option);
+    });
+});
+
+
+loadCart();
+renderCart();
+</script>
+
+</body>
+</html>
